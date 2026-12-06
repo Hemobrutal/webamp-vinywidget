@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "webamp",
+  "name": "Webamp",
+  "version": "1.0.0",
+  "author": "Hemobrutal",
+  "description": "Webamp, the music player by Jordan Eldredge and its contributors, as a VinyDesk widget. Unofficial adaptation. Plays the music of a folder you choose and opens .wsz skins.",
+  "description_i18n": {
+    "es-ES": "Webamp, el reproductor de Jordan Eldredge y sus colaboradores, como widget de VinyDesk. Adaptación no oficial. Reproduce la música de una carpeta que eliges y abre skins .wsz."
+  },
+  "image": "preview.png",
+  "lane": "web",
+  "kind": "web",
+  "window": { "width": 275, "height": 348, "layer_mode": "desktop", "fps_limit": 30 },
+  "permissions": ["files.folder", "background"],
+  "web": { "entry_html": "index.html", "page": "screen" }
+}

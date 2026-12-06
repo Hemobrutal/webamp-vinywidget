@@ -1,0 +1,38 @@
+Webamp for VinyDesk
+===================
+
+This is an unofficial adaptation of Webamp for VinyDesk. It is not made,
+endorsed or supported by the Webamp project or its authors.
+
+Webamp
+------
+webamp/webamp.bundle.min.mjs is Webamp 2.3.1, the file
+built/webamp.bundle.min.mjs of the npm package webamp@2.3.1, unchanged.
+
+  Project: https://github.com/captbaritone/webamp
+  Author:  Jordan Eldredge and the Webamp contributors
+  License: MIT, Copyright (c) 2015 Jordan Eldredge
+           (full text in webamp/LICENSE.txt, as published in the Webamp
+           repository)
+
+The bundle also contains open-source libraries that Webamp is built with
+(among them React, Redux, JSZip, lodash and music-metadata), each under its
+own license. See the Webamp repository for its dependencies.
+
+The default skin you see when no other skin is chosen is the one that comes
+inside the Webamp bundle.
+
+Milkdrop
+--------
+Not included. Webamp can show Milkdrop visualizations, but the bundle that
+has them also carries hundreds of presets by many authors whose own licenses
+are not stated. This adaptation uses the Webamp bundle without Milkdrop.
+
+Trademarks
+----------
+Winamp is a trademark of its owner. This project is not affiliated with it.
+
+The rest
+--------
+index.html, manifest.json, tools/ and the README files: MIT License,
+Copyright (c) 2026 Hemobrutal (LICENSE.txt).

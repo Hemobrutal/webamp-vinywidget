@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Webamp for VinyDesk: the page of the widget.
+  Webamp is made by Jordan Eldredge and its contributors (https://github.com/captbaritone/webamp),
+  MIT License, see webamp/LICENSE.txt. This page is the glue that turns it into a widget:
+  MIT License, (c) Hemobrutal, see LICENSE.txt.
+-->
+<meta charset="utf-8">
+<title>Webamp</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: transparent; }
+  #app { position: fixed; inset: 0; }
+</style>
+<div id="app"></div>
+<script type="module">
+  import Webamp from "./webamp/webamp.bundle.min.mjs";
+
+  // The songs of the folder the user chose, and of the folders in it, like `Rock/song.mp3`.
+  // Without a folder (the user said no) the list starts empty.
+  const songs = await fetch("folder/")
+    .then((reply) => (reply.ok ? reply.json() : []))
+    .catch(() => []);
+
+  // The skins the user keeps in the data folder of the widget, in `userdata/skins/`.
+  const SKINS = "userdata/skins/";
+  const kept = await fetch(SKINS)
+    .then((reply) => (reply.ok ? reply.json() : []))
+    .catch(() => []);
+  if (kept.length === 0) {
+    // The first time, the folder is made, so the user finds where to put their skins.
+    const note = "Put your Webamp skins (.wsz files) in this folder, then reopen the widget.\n";
+    await fetch(SKINS + "README.txt", { method: "PUT", body: note }).catch(() => null);
+  }
+  const skins = kept
+    .filter(({ name }) => /\.wsz$/i.test(name))
+    .map(({ name }) => ({
+      url: SKINS + name.split("/").map(encodeURIComponent).join("/"),
+      name: name.replace(/\.wsz$/i, ""),
+    }));
+  // The skin the user chose last, if it is still there.
+  const chosen = skins.find((skin) => skin.url === localStorage.getItem("skin"));
+
+  const webamp = new Webamp({
+    initialTracks: songs.map((song) => ({
+      url: `folder/${encodeURIComponent(song)}`,
+      metaData: { artist: "", title: song.split("/").pop().replace(/\.[^.]+$/, "") },
+    })),
+    availableSkins: skins,
+    ...(chosen && { initialSkin: { url: chosen.url } }),
+    // In the corner of its page, one window under the other. The page is as big as the screen,
+    // so every window can be dragged anywhere and the widget follows them.
+    windowLayout: {
+      main: { position: { top: 0, left: 0 } },
+      equalizer: { position: { top: 116, left: 0 } },
+      playlist: { position: { top: 232, left: 0 } },
+    },
+  });
+
+  // The skin the user picks in Options > Skins is the one it opens with next time.
+  addEventListener(
+    "click",
+    (event) => {
+      const label = event.target.closest?.("li")?.textContent?.trim();
+      const skin = skins.find(({ name }) => name === label);
+      if (skin) localStorage.setItem("skin", skin.url);
+      else if (label === "<Base Skin>") localStorage.removeItem("skin");
+    },
+    true,
+  );
+  // A skin opened from a file is kept in the skins folder, so it stays in the list.
+  addEventListener(
+    "change",
+    async (event) => {
+      const files = [...(event.target.files ?? [])].filter((file) => /\.wsz$/i.test(file.name));
+      for (const file of files) {
+        const url = SKINS + encodeURIComponent(file.name);
+        const saved = await fetch(url, { method: "PUT", body: file }).catch(() => null);
+        if (saved?.ok) localStorage.setItem("skin", url);
+      }
+    },
+    true,
+  );
+
+  await webamp.renderWhenReady(document.getElementById("app"));
+</script>
