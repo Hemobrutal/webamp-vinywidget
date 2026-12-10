@@ -56,7 +56,7 @@ Webamp abre las skins clásicas `.wsz`. Hay miles en el [Winamp Skin Museum](htt
 
 1. En el Studio, abre las opciones del widget (el botón ☰ de su tarjeta) y pulsa **Abrir carpeta de datos**.
 2. Pon tus archivos `.wsz` en la carpeta `skins` de ahí. El widget crea esa carpeta la primera vez que se abre.
-3. Vuelve a abrir el widget (o reinicia VinyDesk). Tus skins salen en **Skins**, en el menú de Webamp: el botoncito de arriba a la izquierda del reproductor. (El clic derecho abre el menú de VinyDesk, no el de Webamp.)
+3. En el Studio, en la tarjeta del widget, abre ☰ y pulsa **Recargar**: el widget se abre de nuevo y vuelve a leer sus carpetas, sin perder su sitio ni sus ajustes. Tus skins salen en **Skins**, en el menú de Webamp: el botoncito de arriba a la izquierda del reproductor. (El clic derecho abre el menú de VinyDesk, no el de Webamp.)
 
 La skin que elijas es con la que se abre la próxima vez. Una skin que abras con **Load Skin…** también se copia a la carpeta `skins`, así que sigue en la lista.
 

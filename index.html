@@ -29,7 +29,7 @@
     .catch(() => []);
   if (kept.length === 0) {
     // The first time, the folder is made, so the user finds where to put their skins.
-    const note = "Put your Webamp skins (.wsz files) in this folder, then reopen the widget.\n";
+    const note = "Put your Webamp skins (.wsz files) in this folder, then press Reload in the menu of its card in the Studio.\n";
     await fetch(SKINS + "README.txt", { method: "PUT", body: note }).catch(() => null);
   }
   const skins = kept
