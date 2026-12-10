@@ -88,4 +88,20 @@
   // Milkdrop starts closed: on a modest computer it takes processor while it draws. It opens
   // from Webamp's menu (the button at the top left of the player), where the windows are listed.
   webamp.store.dispatch({ type: "CLOSE_WINDOW", windowId: "milkdrop" });
+
+  // A window dragged above or left of the page would be lost: the page only grows to the right
+  // and down. So a window stops at the top and left edges of the page.
+  const { store } = webamp;
+  store.subscribe(() => {
+    const windows = store.getState().windows.genWindows;
+    const back = {};
+    for (const [id, { position }] of Object.entries(windows)) {
+      if (position && (position.x < 0 || position.y < 0)) {
+        back[id] = { x: Math.max(0, position.x), y: Math.max(0, position.y) };
+      }
+    }
+    if (Object.keys(back).length > 0) {
+      store.dispatch({ type: "UPDATE_WINDOW_POSITIONS", positions: back });
+    }
+  });
 </script>
