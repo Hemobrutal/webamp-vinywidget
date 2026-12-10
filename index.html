@@ -13,7 +13,8 @@
 </style>
 <div id="app"></div>
 <script type="module">
-  import Webamp from "./webamp/webamp.bundle.min.mjs";
+  // Webamp with Milkdrop (butterchurn and its presets), as it comes from npm.
+  import Webamp from "./webamp/webamp.butterchurn-bundle.min.mjs";
 
   // The songs of the folder the user chose, and of the folders in it, like `Rock/song.mp3`.
   // Without a folder (the user said no) the list starts empty.
@@ -47,12 +48,14 @@
     })),
     availableSkins: skins,
     ...(chosen && { initialSkin: { url: chosen.url } }),
-    // In the corner of its page, one window under the other. The page is as big as the screen,
-    // so every window can be dragged anywhere and the widget follows them.
+    // In the corner of its page, one window under the other, and Milkdrop to the right of the
+    // player. The page is as big as the screen, so every window can be dragged anywhere and the
+    // widget follows them.
     windowLayout: {
       main: { position: { top: 0, left: 0 } },
       equalizer: { position: { top: 116, left: 0 } },
       playlist: { position: { top: 232, left: 0 } },
+      milkdrop: { position: { top: 0, left: 275 }, size: { extraHeight: 4, extraWidth: 0 } },
     },
   });
 
@@ -82,4 +85,7 @@
   );
 
   await webamp.renderWhenReady(document.getElementById("app"));
+  // Milkdrop starts closed: on a modest computer it takes processor while it draws. It opens
+  // from Webamp's menu (the button at the top left of the player), where the windows are listed.
+  webamp.store.dispatch({ type: "CLOSE_WINDOW", windowId: "milkdrop" });
 </script>

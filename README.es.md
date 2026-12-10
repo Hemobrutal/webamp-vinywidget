@@ -16,13 +16,16 @@ Este repositorio también es un ejemplo. Si quieres aprender cómo se hace un wi
 | :--- | :--- |
 | `manifest.json` | Dice qué es el widget y qué pide. |
 | `index.html` | La página del widget: arranca Webamp y le da tu música y tus skins. |
-| `webamp/webamp.bundle.min.mjs` | Webamp 2.3.1, tal como viene en el paquete de npm [`webamp@2.3.1`](https://www.npmjs.com/package/webamp/v/2.3.1) (`built/webamp.bundle.min.mjs`). Sin tocar. |
+| `webamp/webamp.butterchurn-bundle.min.mjs` | Webamp 2.3.1 con Milkdrop, tal como viene en el paquete de npm [`webamp@2.3.1`](https://www.npmjs.com/package/webamp/v/2.3.1) (`built/webamp.butterchurn-bundle.min.mjs`). Sin tocar. |
 | `webamp/LICENSE.txt` | La licencia de Webamp (MIT). |
+| `licenses/` | Las licencias de butterchurn y butterchurn-presets, la parte de Milkdrop (MIT). |
 | `preview.png` | La imagen que VinyDesk enseña en su Catálogo. |
 | `LICENSE.txt`, `NOTICE.txt` | Licencias: mira [Licencias](#licencias). |
 | `tools/pack.py` | Crea el `.vinywidget` a partir de esta carpeta. |
 
-Milkdrop, el visualizador que puede enseñar Webamp, **no viene incluido**: el archivo de Webamp que lo trae lleva también cientos de presets de muchos autores cuyas licencias no constan. La única skin incluida es la que trae Webamp por defecto.
+Incluye **Milkdrop**, el visualizador de música, con [butterchurn](https://github.com/jberg/butterchurn) y sus presets. Empieza cerrado, porque usa el procesador mientras dibuja: ábrelo desde el menú de Webamp (el botoncito de arriba a la izquierda del reproductor) → **Milkdrop**. Se abre a la derecha del reproductor.
+
+La única skin incluida es la que trae Webamp por defecto.
 
 ## Instalarlo en VinyDesk
 
@@ -85,6 +88,7 @@ Para saber más sobre cómo hacer widgets, mira la guía para creadores dentro d
 ## Licencias
 
 - **Webamp** (`webamp/`): licencia MIT, Copyright (c) 2015 Jordan Eldredge. Mira [`webamp/LICENSE.txt`](webamp/LICENSE.txt). El archivo de Webamp también contiene bibliotecas de código abierto con las que se construye Webamp, cada una con su propia licencia.
+- **Milkdrop**: [butterchurn](https://github.com/jberg/butterchurn) y [butterchurn-presets](https://github.com/jberg/butterchurn-presets), licencia MIT, Copyright (c) 2013-2018 Jordan Berg. Mira [`licenses/`](licenses). Los presets los hicieron muchas personas de la comunidad de Milkdrop; si hiciste alguno y quieres otro crédito o que se quite, [abre una issue](https://github.com/Hemobrutal/webamp-vinywidget/issues).
 - **Esta adaptación** (`index.html`, `manifest.json`, `tools/`, los README): licencia MIT, Copyright (c) 2026 Hemobrutal. Mira [`LICENSE.txt`](LICENSE.txt).
 - [`NOTICE.txt`](NOTICE.txt) recoge todo esto y viaja dentro del `.vinywidget`.
 

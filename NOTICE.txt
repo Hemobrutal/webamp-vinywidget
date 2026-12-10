@@ -6,8 +6,9 @@ endorsed or supported by the Webamp project or its authors.
 
 Webamp
 ------
-webamp/webamp.bundle.min.mjs is Webamp 2.3.1, the file
-built/webamp.bundle.min.mjs of the npm package webamp@2.3.1, unchanged.
+webamp/webamp.butterchurn-bundle.min.mjs is Webamp 2.3.1 with Milkdrop, the
+file built/webamp.butterchurn-bundle.min.mjs of the npm package
+webamp@2.3.1, unchanged.
 
   Project: https://github.com/captbaritone/webamp
   Author:  Jordan Eldredge and the Webamp contributors
@@ -22,11 +23,22 @@ own license. See the Webamp repository for its dependencies.
 The default skin you see when no other skin is chosen is the one that comes
 inside the Webamp bundle.
 
-Milkdrop
---------
-Not included. Webamp can show Milkdrop visualizations, but the bundle that
-has them also carries hundreds of presets by many authors whose own licenses
-are not stated. This adaptation uses the Webamp bundle without Milkdrop.
+Milkdrop (butterchurn and its presets)
+--------------------------------------
+The same Webamp file carries the Milkdrop visualizer:
+
+  butterchurn 3.0.0-beta.5, https://github.com/jberg/butterchurn
+    MIT License, Copyright (c) 2013-2018 Jordan Berg
+    (full text in licenses/butterchurn-LICENSE.txt)
+  butterchurn-presets 3.0.0-beta.4, https://github.com/jberg/butterchurn-presets
+    MIT License, Copyright (c) 2013-2018 Jordan Berg
+    (full text in licenses/butterchurn-presets-LICENSE.txt)
+
+The presets are Milkdrop presets made by many people of the Milkdrop
+community (Geiss, Flexi, Martin and many more); their names are in the name of
+each preset. They come here as butterchurn-presets publishes them. If you made
+one of them and want it credited differently or removed, please open an issue
+in this repository.
 
 Trademarks
 ----------

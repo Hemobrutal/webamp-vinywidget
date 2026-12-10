@@ -3,9 +3,9 @@ MIT License
 Copyright (c) 2026 Hemobrutal
 
 This license covers the files written for this adaptation: index.html,
-manifest.json, tools/ and the README files. The Webamp bundle in webamp/ is
-not covered by it: it keeps its own license, in webamp/LICENSE.txt (see
-NOTICE.txt).
+manifest.json, tools/ and the README files. The Webamp file in webamp/ is
+not covered by it: it keeps its own licenses, in webamp/LICENSE.txt and
+licenses/ (see NOTICE.txt).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
