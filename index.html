@@ -89,18 +89,19 @@
   // from Webamp's menu (the button at the top left of the player), where the windows are listed.
   webamp.store.dispatch({ type: "CLOSE_WINDOW", windowId: "milkdrop" });
 
-  // A window dragged above or left of the page would be lost: the page only grows to the right
-  // and down. So a window stops at the top and left edges of the page.
+  // A window above or left of the page would be lost: the page only grows to the right and
+  // down. All the windows move back together, so they keep their places among themselves:
+  // Webamp itself puts them a little above the page when it centres them as it opens.
   const { store } = webamp;
   store.subscribe(() => {
-    const windows = store.getState().windows.genWindows;
-    const back = {};
-    for (const [id, { position }] of Object.entries(windows)) {
-      if (position && (position.x < 0 || position.y < 0)) {
-        back[id] = { x: Math.max(0, position.x), y: Math.max(0, position.y) };
-      }
-    }
-    if (Object.keys(back).length > 0) {
+    const windows = Object.entries(store.getState().windows.genWindows)
+      .filter(([, { position }]) => position);
+    const left = Math.min(0, ...windows.map(([, { position }]) => position.x));
+    const top = Math.min(0, ...windows.map(([, { position }]) => position.y));
+    if (left < 0 || top < 0) {
+      const back = Object.fromEntries(
+        windows.map(([id, { position }]) => [id, { x: position.x - left, y: position.y - top }]),
+      );
       store.dispatch({ type: "UPDATE_WINDOW_POSITIONS", positions: back });
     }
   });
