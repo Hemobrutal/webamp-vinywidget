@@ -71,7 +71,7 @@ When you install it, VinyDesk tells you what it asks for. You can say no to each
 | **Read a music folder** (`files.folder`) | To play your songs. It only sees the folder you choose, and the folders inside it. You can change it later with **Choose folder** in the widget's menu. |
 | **Keep playing in the background** (`background`) | So the music does not stop when a game or a maximized window covers the desktop. It stays open only while it plays. |
 
-It does not ask for the Internet: it reads nothing online and sends nothing anywhere. The page is as big as your screen (`"page": "screen"`), so you can drag Webamp's windows anywhere and the widget follows them.
+It does not ask for the Internet: it reads nothing online and sends nothing anywhere. You can drag Webamp's windows around: the widget follows them, and its page grows to the right and down when you take a window past it.
 
 ## Build it yourself
 

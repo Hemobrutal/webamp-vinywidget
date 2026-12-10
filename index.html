@@ -49,8 +49,8 @@
     availableSkins: skins,
     ...(chosen && { initialSkin: { url: chosen.url } }),
     // In the corner of its page, one window under the other, and Milkdrop to the right of the
-    // player. The page is as big as the screen, so every window can be dragged anywhere and the
-    // widget follows them.
+    // player. A window dragged to the right or down makes VinyDesk grow the page, and the widget
+    // follows it.
     windowLayout: {
       main: { position: { top: 0, left: 0 } },
       equalizer: { position: { top: 116, left: 0 } },

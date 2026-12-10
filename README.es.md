@@ -71,7 +71,7 @@ Al instalarlo, VinyDesk te dice lo que pide. Puedes decir que no a cada cosa.
 | **Leer una carpeta de música** (`files.folder`) | Para reproducir tus canciones. Solo ve la carpeta que elijas y las carpetas que tenga dentro. Puedes cambiarla luego con **Elegir carpeta** en el menú del widget. |
 | **Seguir sonando en segundo plano** (`background`) | Para que la música no se pare cuando un juego o una ventana maximizada tapa el escritorio. Solo sigue abierto mientras suena. |
 
-No pide Internet: no lee nada de la red ni envía nada a ningún sitio. La página es tan grande como tu pantalla (`"page": "screen"`), así que puedes arrastrar las ventanas de Webamp a cualquier sitio y el widget las sigue.
+No pide Internet: no lee nada de la red ni envía nada a ningún sitio. Puedes arrastrar las ventanas de Webamp: el widget las sigue, y su página crece hacia la derecha y hacia abajo cuando sacas una ventana de ella.
 
 ## Crearlo tú
 

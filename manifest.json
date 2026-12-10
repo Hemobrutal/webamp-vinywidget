@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "webamp",
   "name": "Webamp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "Hemobrutal",
   "description": "Webamp, the music player by Jordan Eldredge and its contributors, as a VinyDesk widget. Unofficial adaptation. Plays the music of a folder you choose, opens .wsz skins and shows Milkdrop visualizations.",
   "description_i18n": {
@@ -11,7 +11,17 @@
   "image": "preview.png",
   "lane": "web",
   "kind": "web",
-  "window": { "width": 275, "height": 348, "layer_mode": "desktop", "fps_limit": 30 },
-  "permissions": ["files.folder", "background"],
-  "web": { "entry_html": "index.html", "page": "screen" }
+  "window": {
+    "width": 275,
+    "height": 348,
+    "layer_mode": "desktop",
+    "fps_limit": 30
+  },
+  "permissions": [
+    "files.folder",
+    "background"
+  ],
+  "web": {
+    "entry_html": "index.html"
+  }
 }
